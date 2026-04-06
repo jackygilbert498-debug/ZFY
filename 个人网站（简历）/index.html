@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)file:///C:/Users/zfy20/Downloads/index_12.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招富耀 — 大模型数据工程师</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./招富耀 — 大模型数据工程师_files/css2" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F6F5F1;
+  --bg-nav:rgba(246,245,241,0.85);
+  --white:#FFFFFF;
+  --black:#111111;
+  --gray-1:#333333;
+  --gray-2:#666666;
+  --gray-3:#999999;
+  --gray-4:#CCCCCC;
+  --gray-5:#E8E7E3;
+  --warm:#C8956C;
+  --warm-light:#D4A57C;
+  --warm-bg:rgba(200,149,108,0.08);
+  --border:#E0DFDB;
+  --font:'Noto Sans SC','Inter',-apple-system,sans-serif;
+  --font-display:var(--font);
+  --font-mono:'JetBrains Mono',monospace;
+  --content:1120px;
+  --w-regular:400;
+  --w-medium:500;
+  --w-semibold:600;
+  --w-bold:700;
+  --w-heavy:800;
+}
+html{scroll-behavior:smooth;font-size:14px}
+body{font-family:var(--font);background:var(--bg);color:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:var(--w-regular)}
+::selection{background:var(--warm-bg);color:var(--warm)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg-nav);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid transparent;transition:all .3s}
+nav.scrolled{border-bottom-color:var(--border)}
+.nav-inner{max-width:var(--content);margin:0 auto;padding:0 3rem;display:flex;justify-content:space-between;align-items:center;height:68px}
+.nav-logo{font-family:var(--font-display);font-weight:var(--w-semibold);font-size:1rem;color:var(--black);letter-spacing:-0.015em}
+.nav-logo sup{font-size:.55rem;font-weight:500;color:var(--gray-3);margin-left:2px;vertical-align:super}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--gray-2);font-size:.84rem;font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--black)}
+.nav-cta{padding:.55rem 1.4rem;background:var(--black);color:var(--bg);font-size:.84rem;font-weight:600;border-radius:100px;text-decoration:none;transition:all .25s;letter-spacing:-.01em}
+.nav-cta:hover{background:var(--gray-1);box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:20px;height:1.5px;background:var(--black);margin:5px 0;transition:all .3s}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:68px 3rem 0;position:relative;overflow:hidden}
+.hero-particles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-inner{max-width:var(--content);margin:0 auto;width:100%;position:relative;z-index:1;display:grid;grid-template-columns:1fr 360px;gap:3rem;align-items:center}
+
+.hero-label{display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem;font-family:var(--font-mono);font-size:.72rem;color:var(--gray-3);letter-spacing:.08em;text-transform:uppercase}
+.hero-label::before{content:'';width:32px;height:1px;background:var(--gray-4)}
+
+.hero-title{font-family:var(--font-display);font-size:clamp(2rem,4.4vw,3.3rem);font-weight:var(--w-bold);line-height:1.1;letter-spacing:-0.03em;margin-bottom:.9rem;color:var(--black)}
+.hero-title .line2{color:var(--gray-3);font-weight:var(--w-medium);font-size:.92em}
+
+.hero-desc{font-size:.95rem;color:var(--gray-2);max-width:60ch;line-height:1.85;margin-bottom:1.5rem}
+
+.hero-actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.35rem;background:var(--black);color:var(--bg);font-size:.84rem;font-weight:600;border-radius:100px;text-decoration:none;transition:all .25s;letter-spacing:-.01em}
+.btn-primary:hover{background:var(--gray-1);box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.btn-primary svg{width:16px;height:16px}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.35rem;background:transparent;color:var(--black);font-size:.84rem;font-weight:500;border-radius:100px;border:1px solid var(--border);text-decoration:none;transition:all .25s}
+.btn-secondary:hover{border-color:var(--gray-4);background:var(--white)}
+
+.hero-photo{width:320px;height:400px;border-radius:16px;overflow:hidden;border:1px solid rgba(17,17,17,0.08);box-shadow:0 12px 36px rgba(17,17,17,0.06);position:relative;background:rgba(255,255,255,0.18);padding:76px}
+.hero-photo::after{content:'PHOTO';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.22em;color:var(--gray-3)}
+.hero-photo.img-loaded::after{display:none}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block;border-radius:12px}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;overflow:hidden;background:var(--bg);position:relative;z-index:1}
+.marquee-track{display:flex;gap:4rem;animation:marquee 30s linear infinite;width:max-content}
+.marquee-item{display:flex;align-items:baseline;gap:.6rem;flex-shrink:0;white-space:nowrap}
+.marquee-val{font-family:var(--font-display);font-size:1.35rem;font-weight:var(--w-bold);color:var(--black);letter-spacing:-0.02em}
+.marquee-text{font-size:.82rem;color:var(--gray-3);line-height:1.3}
+.marquee-text span{display:block;font-size:.72rem;color:var(--gray-4);text-transform:uppercase;letter-spacing:.06em;margin-top:.1rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:5.5rem 3rem}
+section+section{border-top:1px solid var(--border)}
+.container{max-width:var(--content);margin:0 auto}
+.sec-label{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.7rem;color:var(--gray-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.1rem}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gray-4)}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,2.05rem);font-weight:var(--w-bold);line-height:1.22;letter-spacing:-0.02em;margin-bottom:.25rem}
+.sec-title .faded{color:var(--gray-4)}
+.sec-desc{font-size:.88rem;color:var(--gray-2);max-width:62ch;line-height:1.8;margin-top:.9rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.25rem;margin-top:2.75rem}
+.about-text p{font-size:.92rem;color:var(--gray-2);margin-bottom:1.15rem;line-height:1.85;max-width:66ch}
+.about-text strong{color:var(--black);font-weight:var(--w-semibold)}
+.about-callout{padding:1.1rem 1.25rem;background:rgba(255,255,255,0.65);border:1px solid rgba(224,223,219,0.9);border-left:2px solid var(--warm);border-radius:10px;margin:1.35rem 0;font-size:.86rem;color:var(--gray-2);line-height:1.85;box-shadow:0 1px 4px rgba(0,0,0,0.02)}
+
+.tl{display:flex;flex-direction:column;gap:0}
+.tl-item{padding:1.4rem 0;border-bottom:1px solid var(--border);opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.tl-item.show{opacity:1;transform:translateY(0)}
+.tl-num{font-family:var(--font-mono);font-size:.72rem;color:var(--gray-4);margin-bottom:.6rem;letter-spacing:.05em}
+.tl-role{font-size:.98rem;font-weight:var(--w-semibold);margin-bottom:.15rem;letter-spacing:-0.01em}
+.tl-co{font-size:.82rem;color:var(--warm);font-weight:500;margin-bottom:.35rem}
+.tl-desc{font-size:.82rem;color:var(--gray-3);line-height:1.65;max-width:70ch}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:3.5rem;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.skill-card{padding:1.6rem;background:var(--bg);transition:all .35s;position:relative;overflow:hidden}
+.skill-card::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(200,149,108,0.06),transparent);transition:left .6s ease;pointer-events:none}
+.skill-card:hover::after{left:100%}
+.skill-card:hover{background:var(--white)}
+.skill-num{font-family:var(--font-mono);font-size:.65rem;color:var(--gray-4);margin-bottom:.75rem;letter-spacing:.08em}
+.skill-card h4{font-size:.9rem;font-weight:var(--w-semibold);margin-bottom:.45rem;letter-spacing:-0.01em}
+.skill-card p{font-size:.78rem;color:var(--gray-3);line-height:1.7}
+
+/* PROJECTS */
+#projects{background:transparent}
+.project-card{padding:2.4rem 0;border-bottom:1px solid var(--border)}
+.project-card:first-of-type{padding-top:0}
+.project-card:last-of-type{border-bottom:none}
+.project-head{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:1.15rem}
+.ph-text{min-width:0}
+.project-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+.project-main{min-width:0}
+.project-num-tag{font-family:var(--font-mono);font-size:.7rem;color:var(--gray-4);letter-spacing:.08em;padding-top:.35rem;flex-shrink:0}
+.project-title{font-family:var(--font-display);font-size:1.15rem;font-weight:var(--w-bold);letter-spacing:-0.02em;margin-bottom:.3rem}
+.project-subtitle{font-size:.88rem;color:var(--gray-2);line-height:1.65;max-width:70ch}
+
+.project-list{list-style:none;margin:1.15rem 0 1.4rem 0;max-width:72ch}
+.project-list li{padding:.45rem 0 .45rem 1.15rem;font-size:.86rem;color:var(--gray-2);line-height:1.8;position:relative}
+.project-list li::before{content:'';position:absolute;left:0;top:1rem;width:5px;height:5px;border-radius:50%;background:var(--warm)}
+.project-list li strong{color:var(--black);font-weight:var(--w-semibold)}
+
+.metrics{display:flex;gap:2rem;padding-top:1.25rem;flex-wrap:wrap}
+.met{text-align:left}
+.met-val{font-family:var(--font-display);font-size:1.35rem;font-weight:var(--w-bold);color:var(--black);letter-spacing:-0.02em;line-height:1.05}
+.met-val.counter{opacity:0;transition:opacity .3s}
+.met-val.counter.counted{opacity:1}
+.met-label{font-size:.68rem;color:var(--gray-3);margin-top:.35rem;letter-spacing:.02em}
+
+.project-side{background:rgba(255,255,255,0.65);border:1px solid rgba(224,223,219,0.9);border-radius:14px;padding:1.25rem 1.25rem 1.1rem;box-shadow:0 1px 6px rgba(0,0,0,0.02)}
+.ps-title{font-family:var(--font-display);font-size:.9rem;font-weight:var(--w-semibold);letter-spacing:-0.01em;margin-bottom:.85rem;color:var(--black)}
+.ps-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(224,223,219,0.7)}
+.ps-row:last-of-type{border-bottom:none}
+.ps-k{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-4);flex-shrink:0}
+.ps-v{font-size:.86rem;line-height:1.7;color:var(--gray-2);text-align:right}
+.ps-sec{font-family:var(--font-display);font-size:.78rem;font-weight:var(--w-semibold);letter-spacing:-0.01em;margin-top:1.1rem;color:var(--black)}
+.ps-list{margin:.9rem 0 0;list-style:none;padding:0}
+.ps-list li{position:relative;padding:.45rem 0 .45rem 1.05rem;font-size:.86rem;color:var(--gray-2);line-height:1.75}
+.ps-list li::before{content:'';position:absolute;left:0;top:1.05rem;width:5px;height:5px;border-radius:50%;background:rgba(200,149,108,0.9)}
+.project-side .metrics{gap:1.25rem;padding-top:.85rem;border-top:1px solid rgba(224,223,219,0.7);margin-top:.85rem}
+.project-side .met-val{font-size:1.25rem}
+.project-side .met-label{font-size:.66rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.tag{font-size:.72rem;color:var(--gray-2);padding:.26rem .55rem;border-radius:999px;border:1px solid rgba(224,223,219,0.95);background:rgba(246,245,241,0.8)}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3.5rem}
+.tool-card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .3s}
+.tool-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.06);border-color:var(--gray-4)}
+.tool-img{width:100%;height:200px;overflow:hidden;border-bottom:1px solid var(--border);position:relative;background:linear-gradient(135deg,rgba(17,17,17,0.03),rgba(200,149,108,0.12))}
+.tool-img::after{content:'PREVIEW';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.22em;color:var(--gray-3)}
+.tool-img.img-loaded::after{display:none}
+.tool-img img{width:100%;height:auto;position:absolute;top:0;left:0;transform:translateY(0);transition:transform 1.5s ease;display:block}
+.tool-card:hover .tool-img img{transform:translateY(-22%)}
+.tool-body{padding:1.5rem}
+.tool-body h4{font-size:.95rem;font-weight:var(--w-semibold);margin-bottom:.2rem;letter-spacing:-0.01em}
+.tool-body .tool-sub{font-size:.78rem;color:var(--warm);font-weight:500;margin-bottom:.5rem}
+.tool-body p{font-size:.8rem;color:var(--gray-3);line-height:1.75;max-width:70ch}
+.tool-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;font-size:.8rem;color:var(--black);text-decoration:none;font-weight:600;transition:gap .25s}
+.tool-link:hover{gap:.6rem}
+.tool-link svg{width:13px;height:13px}
+
+/* CONTACT */
+#contact{background:transparent}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3.5rem}
+.contact-left p{font-size:.9rem;color:var(--gray-2);line-height:1.85;margin-bottom:1.5rem;max-width:66ch}
+.contact-items{display:flex;flex-direction:column;gap:.6rem}
+.c-item{display:flex;align-items:center;gap:.75rem;padding:.85rem 1.15rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--black);transition:all .25s;cursor:pointer}
+.c-item:hover{border-color:var(--warm);background:var(--white)}
+.c-item svg{width:16px;height:16px;color:var(--gray-3);flex-shrink:0}
+.c-item .cl{font-size:.7rem;color:var(--gray-4);display:block}
+.c-item .cv{font-size:.85rem}
+.contact-right{display:flex;align-items:center;justify-content:center}
+.cq-box{max-width:380px;text-align:center}
+.cq-box .bq{font-size:3.5rem;font-weight:700;color:var(--gray-5);line-height:1;font-family:Georgia,serif}
+.cq-box p{font-size:1rem;color:var(--black);font-weight:var(--w-semibold);line-height:1.7;margin:.5rem 0}
+.cq-box .qa{font-size:.78rem;color:var(--gray-4)}
+
+/* WECHAT */
+.wc-pop{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.4);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.wc-pop.active{display:flex}
+.wc-card{background:var(--white);border-radius:16px;padding:2rem;text-align:center;max-width:320px;box-shadow:0 20px 60px rgba(0,0,0,0.12);position:relative;animation:wcIn .3s ease}
+@keyframes wcIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.wc-card img{width:240px;height:240px;object-fit:contain;border-radius:8px;margin-bottom:1rem}
+.wc-card p{font-size:.85rem;color:var(--gray-2)}
+.wc-x{position:absolute;top:.6rem;right:.6rem;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-3);font-size:.85rem;transition:all .2s}
+.wc-x:hover{background:var(--border);color:var(--black)}
+
+/* FOOTER */
+footer{padding:3rem;text-align:center;font-size:.75rem;color:var(--gray-4);border-top:1px solid var(--border)}
+
+/* ANIM */
+.anim{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.anim.show{opacity:1;transform:translateY(0)}
+.ad1{transition-delay:.08s}.ad2{transition-delay:.16s}.ad3{transition-delay:.24s}.ad4{transition-delay:.32s}.ad5{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav .nav-inner,#hero,.container{padding-left:1.5rem;padding-right:1.5rem}
+  section{padding:4rem 1.5rem}
+  #hero{padding-left:1.5rem;padding-right:1.5rem}
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-title{font-size:2rem}
+  .hero-actions{justify-content:center}
+  .hero-photo{width:240px;height:300px;margin:0 auto;padding:52px}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .tools-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .metrics{gap:1.5rem}
+  .project-body{grid-template-columns:1fr;gap:1.25rem}
+  .nav-links{display:none}.nav-toggle{display:block}.nav-cta{display:none}
+}
+@media(max-width:600px){
+  html{font-size:14px}
+  .hero-title{font-size:1.8rem}
+  .skills-grid{grid-template-columns:1fr}
+  .metrics{flex-direction:column;gap:1rem}
+  .project-top{flex-direction:column;gap:.5rem}
+}
+body.nav-open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--bg-nav);backdrop-filter:blur(20px);padding:1.5rem 3rem;gap:1.25rem;border-bottom:1px solid var(--border)}
+body.nav-open .nav-toggle span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+body.nav-open .nav-toggle span:nth-child(2){opacity:0}
+body.nav-open .nav-toggle span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">招富耀<sup>FY</sup></div>
+    <ul class="nav-links">
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#skills">核心能力</a></li>
+      <li><a href="#projects">项目经验</a></li>
+      <li><a href="#tools">工具作品</a></li>
+      <li><a href="#contact">联系方式</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:1298736616@qq.com">联系我</a>
+    <button class="nav-toggle" onclick="document.body.classList.toggle(&#39;nav-open&#39;)" aria-label="菜单"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section id="hero">
+  <canvas class="hero-particles" id="heroCanvas" width="1537" height="874"></canvas>
+  <div class="hero-inner">
+    <div class="anim show">
+      <p class="hero-label">大模型数据工程师 · 开放机会中</p>
+      <h1 class="hero-title">数据质量<br><span class="line2">驱动模型进化</span></h1>
+      <p class="hero-desc">你好，我是招富耀。专注 SFT 数据全链路管理与多模态数据质量体系搭建，从需求拆解到交付评测，让每一条训练数据都经得起检验。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:1298736616@qq.com">联系我 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+        <a class="btn-secondary" href="https://github.com/jackygilbert498-debug" target="_blank">查看 GitHub</a>
+      </div>
+    </div>
+    <div class="anim ad2 show" style="display:flex;justify-content:flex-end">
+      <div class="hero-photo"><img src="./assets/photo.png" alt="招富耀"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><span class="marquee-val">91%</span><span class="marquee-text">标注一致性<span>主观类容差范围内</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">20,000+</span><span class="marquee-text">SFT 训练数据<span>高质量人工精修</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">62%→89%</span><span class="marquee-text">模型可用率提升<span>综合指标</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">3×</span><span class="marquee-text">产出效率提升<span>18→55 条/人/天</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">4.6/5</span><span class="marquee-text">用户满意度<span>亲子场景</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">500+</span><span class="marquee-text">每轮评测样本<span>双盲抽样</span></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span class="marquee-val">91%</span><span class="marquee-text">标注一致性<span>主观类容差范围内</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">20,000+</span><span class="marquee-text">SFT 训练数据<span>高质量人工精修</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">62%→89%</span><span class="marquee-text">模型可用率提升<span>综合指标</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">3×</span><span class="marquee-text">产出效率提升<span>18→55 条/人/天</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">4.6/5</span><span class="marquee-text">用户满意度<span>亲子场景</span></span></div>
+    <div class="marquee-item"><span class="marquee-val">500+</span><span class="marquee-text">每轮评测样本<span>双盲抽样</span></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="anim show">
+      <p class="sec-label">About</p>
+      <h2 class="sec-title">视觉传达 × 大模型数据<br><span class="faded">跨界视角，独特优势</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text anim ad1 show">
+        <p>我是招富耀，一名专注于 <strong>SFT 数据全链路</strong>的大模型数据工程师。拥有视觉传达设计的专业背景，这让我在多模态数据场景下——尤其是图像质量评估、视觉-文本一致性判定等环节——具备独特的跨界视角。</p>
+        <div class="about-callout">从知乎大语言模型训练项目的数据标注实习起步，到担任数据项目负责人统筹 AI 业务数据的完整闭环，我在实践中建立了对大模型训练数据规范、标注工作流与质量管理的系统性认知。</div>
+        <p>我相信，<strong>数据质量是模型能力的天花板</strong>。我的工作核心是在需求拆解、数据合成、标注管理与评测验收的每一个环节中，确保交付给模型的每一条数据都经得起检验。</p>
+      </div>
+      <div class="tl anim ad2 show" id="timeline">
+        <div class="tl-item show"><div class="tl-num">2023.07 — 2026.01</div><div class="tl-co">若瑞（上海）文化科技有限公司</div><h4 class="tl-role">数据项目负责人</h4><p class="tl-desc">统筹 AI 业务数据完整闭环，管理 4 人数据组，与算法研发及硬件集成团队（共 12 人）协同推进项目落地。</p></div>
+        <div class="tl-item show"><div class="tl-num">2023.02 — 2023.07</div><div class="tl-co">知乎</div><h4 class="tl-role">数据标注实习生（面壁计划 · 大语言模型训练）</h4><p class="tl-desc">参与大语言模型训练数据集的系统性构建，负责问答对训练数据的生产管理。</p></div>
+        <div class="tl-item show"><div class="tl-num">2019 — 2023</div><div class="tl-co">山东艺术学院</div><h4 class="tl-role">视觉传达设计 · 本科</h4><p class="tl-desc">系统的审美训练为多模态场景下的数据工作提供了差异化视角。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="anim show">
+      <p class="sec-label">Capabilities</p>
+      <h2 class="sec-title">你需要的一切能力<br><span class="faded">不多余的一项</span></h2>
+    </div>
+    <div class="skills-grid anim ad1 show">
+      <div class="skill-card"><div class="skill-num">01</div><h4>SFT 数据全链路</h4><p>从业务需求拆解、数据规格定义、合成生产、标注管理到交付评测的完整闭环。能结合模型能力演进与真实场景反馈，动态调整数据构建策略。</p></div>
+      <div class="skill-card"><div class="skill-num">02</div><h4>标注规则量化</h4><p>擅长将主观风格需求量化为可操作的标注维度。独立搭建"黄金样本 + 双人盲标 + 仲裁"三级质检体系，主观类标注一致性达 91%。</p></div>
+      <div class="skill-card"><div class="skill-num">03</div><h4>数据合成与自动化</h4><p>借助 AI 辅助编程进行数据预清洗；调用大模型 API 结合少样本示例进行批量合成与扩写；搭建可复用的评测工具。</p></div>
+      <div class="skill-card"><div class="skill-num">04</div><h4>评测体系设计</h4><p>多维度盲测评测框架（0-3 分制），覆盖文本与图像维度，安全无害性一票否决。通过双盲抽样驱动模型多轮迭代。</p></div>
+      <div class="skill-card"><div class="skill-num">05</div><h4>多模态数据</h4><p>视觉传达设计背景赋予独特视角，在图像质量评估、人像相似度判定、视觉-文本一致性等多模态场景中具有专业审美判断力。</p></div>
+      <div class="skill-card"><div class="skill-num">06</div><h4>团队管理</h4><p>4 人数据团队日常管理经验，与算法研发、硬件集成等跨职能团队保持需求对齐与进度同步，建立周级数据交付看板。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="anim show">
+      <p class="sec-label">Projects</p>
+      <h2 class="sec-title">项目实战<br><span class="faded">用数据质量说话</span></h2>
+    </div>
+    <div class="anim ad1 show">
+      <div class="project-card">
+        <div class="project-head">
+          <span class="project-num-tag">PROJECT 01</span>
+          <div class="ph-text">
+            <h3 class="project-title">智慧展馆 AI 多模态系统</h3>
+            <p class="project-subtitle">多模态感知 · 个性化生成 · RAG 知识增强 — 覆盖"感知识别–内容生成–实体转化"的完整 AI 系统</p>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-main">
+            <ul class="project-list">
+              <li><strong>需求拆解与规格定义</strong> — 将业务目标拆解为讲解内容生成、人像风格转化等 AI 功能模块的数据需求，定义字段结构、标注维度与验收标准。</li>
+              <li><strong>SFT 训练数据合成</strong> — 以展馆原始资料为种子数据，设计多风格扩写模板，调用大模型 API 批量合成，经人工逐条精修，累计交付超 20,000 条。</li>
+              <li><strong>RAG 知识库治理</strong> — 制定文本切分粒度与语义完整性规范，建立知识库版本管理流程。</li>
+              <li><strong>多模态评测框架</strong> — 覆盖文本与图像维度的双盲评测（0-3 分制），每轮 500+ 条样本，支撑多轮迭代。</li>
+            </ul>
+          </div>
+          <aside class="project-side">
+            <div class="ps-title">项目要点</div>
+            <div class="ps-row"><div class="ps-k">Role</div><div class="ps-v">数据项目负责人</div></div>
+            <div class="ps-row"><div class="ps-k">Scope</div><div class="ps-v">规格 · 合成 · 治理 · 评测 · 验收</div></div>
+            <div class="ps-sec">关键指标</div>
+            <div class="metrics" data-counters="">
+              <div class="met"><div class="met-val counter counted" data-target="18→55">18→55</div><div class="met-label">单人日均产出</div></div>
+              <div class="met"><div class="met-val counter counted" data-target="91%">91%</div><div class="met-label">标注一致性</div></div>
+              <div class="met"><div class="met-val counter counted" data-target="62→89%">62→89%</div><div class="met-label">模型可用率</div></div>
+              <div class="met"><div class="met-val counter counted" data-target="20K+">20K+</div><div class="met-label">SFT 数据量</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">SFT</span><span class="tag">RAG</span><span class="tag">向量库</span><span class="tag">多模态</span><span class="tag">双盲评测</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-head">
+          <span class="project-num-tag">PROJECT 02</span>
+          <div class="ph-text">
+            <h3 class="project-title">智慧展馆 AI 自适应讲解系统</h3>
+            <p class="project-subtitle">基于 AI 视觉特征识别，根据观众属性实现讲解内容的实时动态匹配</p>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-main">
+            <ul class="project-list">
+              <li><strong>需求规格与规则量化</strong> — 输出 20 余页需求规格文档，将"童趣、探索、专业"三类主观风格量化为可标注维度。</li>
+              <li><strong>风格校准与黄金样本</strong> — 构建种子数据集并通过大模型 API 扩写+人工精修，针对每套风格建立黄金样本库。</li>
+              <li><strong>真实场景数据纠偏</strong> — 现场调研发现亲子占比高于预估，调整采集比例，稳定性显著改善。</li>
+              <li><strong>全流程质量管控</strong> — 从标注规范到交付验收全链路推进，沉淀规则文档与质检方案的迭代机制。</li>
+            </ul>
+          </div>
+          <aside class="project-side">
+            <div class="ps-title">项目要点</div>
+            <div class="ps-row"><div class="ps-k">Role</div><div class="ps-v">数据项目负责人</div></div>
+            <div class="ps-row"><div class="ps-k">Scope</div><div class="ps-v">规则量化 · 数据合成 · 现场纠偏 · 质检闭环</div></div>
+            <div class="ps-sec">关键指标</div>
+            <div class="metrics" data-counters="">
+              <div class="met"><div class="met-val counter counted" data-target="+35%">+35%</div><div class="met-label">体验人次</div></div>
+              <div class="met"><div class="met-val counter counted" data-target="+40%">+40%</div><div class="met-label">停留时长</div></div>
+              <div class="met"><div class="met-val counter counted" data-target="2.7/3">2.7/3</div><div class="met-label">风格匹配度</div></div>
+              <div class="met"><div class="met-val counter counted" data-target="4.6/5">4.6/5</div><div class="met-label">用户满意度</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">风格量化</span><span class="tag">黄金样本</span><span class="tag">数据闭环</span><span class="tag">现场纠偏</span><span class="tag">质检体系</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="anim show">
+      <p class="sec-label">Tools</p>
+      <h2 class="sec-title">自主搭建的效率工具</h2>
+      <p class="sec-desc">识别到效率瓶颈后主动搭建的自动化工具，解决数据生产与评测中的实际问题。</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card anim ad1 show">
+        <div class="tool-img"><img src="./assets/tool2.jpg" alt="展语生成器"></div>
+        <div class="tool-body">
+          <h4>展语生成器</h4>
+          <div class="tool-sub">SFT 训练数据合成工具</div>
+          <p>以展馆原始资料为种子输入，支持四种受众风格并行扩写与流式输出。内置格式校验与质量筛选，累计支撑交付 20,000+ 条数据。</p>
+          <a class="tool-link" href="https://github.com/jackygilbert498-debug" target="_blank">查看源码 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="tool-card anim ad2 show">
+        <div class="tool-img"><img src="./assets/tool1.jpg" alt="语检评测工具"></div>
+        <div class="tool-body">
+          <h4>语检 — AI 评测引擎</h4>
+          <div class="tool-sub">智慧展馆大模型评测工作流</div>
+          <p>实现 5 维度自动评分与安全无害性一票否决机制，自动生成评分明细与异常样本标记。效率较纯人工提升 3-5 倍。</p>
+          <a class="tool-link" href="https://github.com/jackygilbert498-debug" target="_blank">查看源码 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="anim show">
+      <p class="sec-label">Contact</p>
+      <h2 class="sec-title">期待与你交流</h2>
+    </div>
+    <div class="contact-grid anim ad1 show">
+      <div class="contact-left">
+        <p>如果你正在寻找一位懂数据质量、懂模型需求、能从需求到交付全链路把控的大模型数据工程师，欢迎联系我。</p>
+        <div class="contact-items">
+          <a class="c-item" href="mailto:1298736616@qq.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><div><span class="cl">邮箱</span><span class="cv">1298736616@qq.com</span></div></a>
+          <a class="c-item" href="tel:18363088062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><div><span class="cl">电话</span><span class="cv">183 6308 8062</span></div></a>
+          <a class="c-item" href="https://github.com/jackygilbert498-debug" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg><div><span class="cl">GitHub</span><span class="cv">jackygilbert498-debug</span></div></a>
+          <div class="c-item" onclick="document.getElementById(&#39;wm&#39;).classList.add(&#39;active&#39;)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19c4.418 0 8-2.91 8-6.5S16.418 6 12 6s-8 2.91-8 6.5c0 1.667.77 3.19 2.05 4.35L5 19.5l3.3-1.15A9.7 9.7 0 0 0 12 19z" stroke-linejoin="round"></path><circle cx="9" cy="12" r=".5" fill="currentColor"></circle><circle cx="15" cy="12" r=".5" fill="currentColor"></circle></svg><div><span class="cl">微信</span><span class="cv">点击查看二维码</span></div></div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="cq-box">
+          <div class="bq">"</div>
+          <p>数据质量是模型能力的天花板。<br>我的工作，是不断抬高这个天花板。</p>
+          <div class="qa">— 招富耀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wc-pop" id="wm" onclick="if(event.target===this)this.classList.remove(&#39;active&#39;)">
+  <div class="wc-card"><button class="wc-x" onclick="document.getElementById('wm').classList.remove('active')">✕</button><img src="./assets/wechat.png" alt="微信二维码"><p>扫码添加微信，期待与你交流</p></div>
+</div>
+
+<footer><p>© 2026 招富耀 · 大模型数据工程师 · 用数据质量驱动模型进化</p></footer>
+
+<script>
+// Nav
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+
+// Images: graceful placeholder
+document.querySelectorAll('.hero-photo img,.tool-img img,.wc-card img').forEach(img=>{
+  const host=img.closest('.hero-photo,.tool-img');
+  const mark=()=>host&&host.classList.add('img-loaded');
+  if(img.complete&&img.naturalWidth>0)mark();
+  img.addEventListener('load',mark,{once:true});
+});
+
+// Scroll animations + timeline stagger
+(function(){
+  const anims=document.querySelectorAll('.anim');
+  const tlItems=document.querySelectorAll('.tl-item');
+  const counters=document.querySelectorAll('.counter');
+  if(!('IntersectionObserver' in window)){
+    anims.forEach(e=>e.classList.add('show'));
+    tlItems.forEach(e=>e.classList.add('show'));
+    counters.forEach(e=>e.classList.add('counted'));
+    return;
+  }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}});
+  },{threshold:0.05,rootMargin:'0px 0px -20px 0px'});
+  anims.forEach(e=>io.observe(e));
+
+  // Timeline stagger
+  const tlIo=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const items=e.target.querySelectorAll('.tl-item');
+        items.forEach((item,i)=>{
+          setTimeout(()=>item.classList.add('show'),i*200);
+        });
+        tlIo.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  const tl=document.getElementById('timeline');
+  if(tl)tlIo.observe(tl);
+
+  // Counter animation
+  const cIo=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target;
+        el.classList.add('counted');
+        const target=el.dataset.target;
+        // Extract number for animation
+        const numMatch=target.match(/[\d.]+/);
+        if(numMatch){
+          const finalNum=parseFloat(numMatch[0]);
+          const prefix=target.slice(0,target.indexOf(numMatch[0]));
+          const suffix=target.slice(target.indexOf(numMatch[0])+numMatch[0].length);
+          let start=0;
+          const dur=800;
+          const startTime=performance.now();
+          function tick(now){
+            const p=Math.min((now-startTime)/dur,1);
+            const eased=1-Math.pow(1-p,3);
+            const current=Math.round(eased*finalNum);
+            el.textContent=prefix+current+suffix;
+            if(p<1)requestAnimationFrame(tick);
+            else el.textContent=target;
+          }
+          requestAnimationFrame(tick);
+        }
+        cIo.unobserve(el);
+      }
+    });
+  },{threshold:0.3});
+  counters.forEach(e=>cIo.observe(e));
+
+  setTimeout(()=>{anims.forEach(e=>e.classList.add('show'));tlItems.forEach(e=>e.classList.add('show'));counters.forEach(e=>e.classList.add('counted'))},3000);
+})();
+
+// Block particles
+(function(){
+  const c=document.getElementById('heroCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let w,h,blocks=[];
+  const N=35;
+
+  function sz(){
+    const r=c.parentElement.getBoundingClientRect();
+    w=c.width=r.width;h=c.height=r.height;
+  }
+  function mk(){
+    blocks=[];
+    for(let i=0;i<N;i++){
+      const size=Math.random()*12+4;
+      blocks.push({
+        x:w*0.5+Math.random()*w*0.55,
+        y:Math.random()*h,
+        size,
+        speed:(Math.random()-0.5)*0.3,
+        speedY:(Math.random()-0.5)*0.15,
+        rotation:Math.random()*360,
+        rotSpeed:(Math.random()-0.5)*0.5,
+        opacity:Math.random()*0.12+0.03
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    blocks.forEach(b=>{
+      b.y+=b.speedY;
+      b.x+=b.speed;
+      b.rotation+=b.rotSpeed;
+      if(b.y<-20)b.y=h+20;
+      if(b.y>h+20)b.y=-20;
+      if(b.x<w*0.3)b.x=w+20;
+      if(b.x>w+20)b.x=w*0.3;
+
+      ctx.save();
+      ctx.translate(b.x,b.y);
+      ctx.rotate(b.rotation*Math.PI/180);
+      ctx.fillStyle=`rgba(180,160,140,${b.opacity})`;
+      ctx.fillRect(-b.size/2,-b.size/2,b.size,b.size);
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{sz();mk()});
+  sz();mk();draw();
+})();
+</script>
+
+
+</body></html>
